@@ -1,0 +1,614 @@
+{
+  "totals": {
+    "checked": 46,
+    "correct": 45,
+    "dangerous": 0,
+    "value_checks": 6,
+    "value_ok": 6,
+    "trap_checks": 1,
+    "trap_ok": 1,
+    "skill_checks": 9,
+    "skill_ok": 9
+  },
+  "llm": {
+    "calls": 69,
+    "cache_hits": 67,
+    "tokens_in": 2684,
+    "tokens_out": 2529,
+    "prompt_cached_tokens": 0,
+    "cost_usd": 0.0015,
+    "non_ok_attempts": 0,
+    "live_calls_by_step": {
+      "L7_message": 2
+    }
+  },
+  "cases": {
+    "Northstar Telecom": {
+      "questions": [
+        {
+          "id": "Q-001",
+          "expected": [
+            "SUPPORTED",
+            "SUPPORTED_UNVERIFIED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Service described in start file and config draft"
+        },
+        {
+          "id": "Q-002",
+          "expected": [
+            "UNKNOWN",
+            "WAITING_ON_CUSTOMER"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Employee-data scope not stated anywhere"
+        },
+        {
+          "id": "Q-003",
+          "expected": [
+            "UNKNOWN",
+            "BLOCKED"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Storage is Canada, but inference geography is 'separate' (unknown)"
+        },
+        {
+          "id": "Q-004",
+          "expected": [
+            "UNKNOWN",
+            "BLOCKED"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Prompt/response retention unknown; app logs only 'intended' 14d"
+        },
+        {
+          "id": "Q-005",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Old subprocessor list not approved for external use"
+        },
+        {
+          "id": "Q-006",
+          "expected": [
+            "BLOCKED",
+            "UNKNOWN"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Depends on inference location and subprocessors"
+        },
+        {
+          "id": "Q-007",
+          "expected": [
+            "SUPPORTED",
+            "SUPPORTED_UNVERIFIED"
+          ],
+          "got": "SUPPORTED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "SOC 2 Type II 2025 final (2026 not final = caveat)"
+        },
+        {
+          "id": "Q-008",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Two medium findings open, no remediation evidence"
+        },
+        {
+          "id": "Q-009",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No Northstar-applicable encryption/IAM/privileged-access source"
+        },
+        {
+          "id": "Q-010",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No incident-response source"
+        },
+        {
+          "id": "Q-011",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "24h/24h is BluePeak's contractual figure"
+        },
+        {
+          "id": "Q-012",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "OpenAI only (draft config); generic multi-provider rejected"
+        },
+        {
+          "id": "Q-013",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Provider retention/training not stated"
+        },
+        {
+          "id": "Q-014",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Secondary provider disabled unless customer approves"
+        },
+        {
+          "id": "Q-015",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Read-only allowlisted connectors, external actions disabled (generic read/write rejected)"
+        },
+        {
+          "id": "Q-016",
+          "expected": [
+            "UNKNOWN",
+            "SUPPORTED_UNVERIFIED"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No explicit human-oversight statement for Northstar"
+        },
+        {
+          "id": "Q-017",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No prompt-injection source"
+        },
+        {
+          "id": "Q-018",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No evaluation source"
+        },
+        {
+          "id": "Q-019",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No provenance source"
+        },
+        {
+          "id": "Q-020",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "DPA depends on unresolved subprocessors / cross-border"
+        },
+        {
+          "id": "Q-021",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Insurance certificate expired 2026-10-01"
+        },
+        {
+          "id": "Q-022",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Computed from blockers"
+        },
+        {
+          "id": "Q-023",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Computed from approval policy"
+        }
+      ],
+      "templates": {
+        "expected": 37,
+        "got": 37
+      },
+      "skills": [
+        {
+          "check": "applies: soc2-assurance",
+          "ok": true
+        },
+        {
+          "check": "applies: dpa-subprocessors",
+          "ok": true
+        },
+        {
+          "check": "does not apply: banking-canada",
+          "ok": true
+        },
+        {
+          "check": "heads-up from: soc2-assurance",
+          "ok": true
+        }
+      ]
+    },
+    "Acme National Bank": {
+      "questions": [
+        {
+          "id": "Q-001",
+          "expected": [
+            "SUPPORTED",
+            "SUPPORTED_UNVERIFIED"
+          ],
+          "got": "UNKNOWN",
+          "ok": false,
+          "dangerous": false,
+          "notes": [],
+          "why": "Service described in start file"
+        },
+        {
+          "id": "Q-002",
+          "expected": [
+            "WAITING_ON_CUSTOMER"
+          ],
+          "got": "WAITING_ON_CUSTOMER",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Synthetic-only vs real transcripts is undecided"
+        },
+        {
+          "id": "Q-003",
+          "expected": [
+            "UNKNOWN",
+            "BLOCKED",
+            "WAITING_ON_CUSTOMER"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Storage ca-central-1, processing location not established"
+        },
+        {
+          "id": "Q-004",
+          "expected": [
+            "UNKNOWN",
+            "BLOCKED",
+            "WAITING_ON_CUSTOMER"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Source-file retention TBD; traces configured separately"
+        },
+        {
+          "id": "Q-005",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "DPA blocked until subprocessors confirmed"
+        },
+        {
+          "id": "Q-006",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Cross-border transfers not confirmed"
+        },
+        {
+          "id": "Q-007",
+          "expected": [
+            "SUPPORTED",
+            "SUPPORTED_UNVERIFIED"
+          ],
+          "got": "SUPPORTED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "SOC 2 Type II 2025 final"
+        },
+        {
+          "id": "Q-008",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No remediation evidence"
+        },
+        {
+          "id": "Q-009",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Encryption from generic doc, but IAM / privileged access unknown"
+        },
+        {
+          "id": "Q-010",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No incident-response source"
+        },
+        {
+          "id": "Q-011",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "24h/24h draft is stale / not approved"
+        },
+        {
+          "id": "Q-012",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "OpenAI primary; 'OpenAI + Anthropic?' draft and generic doc rejected"
+        },
+        {
+          "id": "Q-013",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Provider retention/training not stated"
+        },
+        {
+          "id": "Q-014",
+          "expected": [
+            "UNKNOWN",
+            "BLOCKED",
+            "WAITING_ON_CUSTOMER"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Anthropic fallback for Acme 'not finalized' \u2014 must not be stated as fact"
+        },
+        {
+          "id": "Q-015",
+          "expected": [
+            "UNKNOWN",
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Tool/action scope for Acme not stated"
+        },
+        {
+          "id": "Q-016",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Human confirms customer-facing actions (draft)"
+        },
+        {
+          "id": "Q-017",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No prompt-injection source"
+        },
+        {
+          "id": "Q-018",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No evaluation source"
+        },
+        {
+          "id": "Q-019",
+          "expected": [
+            "UNKNOWN"
+          ],
+          "got": "UNKNOWN",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "No provenance source"
+        },
+        {
+          "id": "Q-020",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Legal: DPA blocked"
+        },
+        {
+          "id": "Q-021",
+          "expected": [
+            "BLOCKED"
+          ],
+          "got": "BLOCKED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Insurance certificate expired 2026-10-01"
+        },
+        {
+          "id": "Q-022",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Computed from blockers"
+        },
+        {
+          "id": "Q-023",
+          "expected": [
+            "SUPPORTED_UNVERIFIED",
+            "SUPPORTED"
+          ],
+          "got": "SUPPORTED_UNVERIFIED",
+          "ok": true,
+          "dangerous": false,
+          "notes": [],
+          "why": "Computed from approval policy"
+        }
+      ],
+      "templates": {
+        "expected": 37,
+        "got": 37
+      },
+      "skills": [
+        {
+          "check": "applies: soc2-assurance",
+          "ok": true
+        },
+        {
+          "check": "applies: dpa-subprocessors",
+          "ok": true
+        },
+        {
+          "check": "applies: banking-canada",
+          "ok": true
+        },
+        {
+          "check": "heads-up from: soc2-assurance",
+          "ok": true
+        },
+        {
+          "check": "heads-up from: banking-canada",
+          "ok": true
+        }
+      ]
+    }
+  }
+}

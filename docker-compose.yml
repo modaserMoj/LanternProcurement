@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    container_name: procure-db
+    environment:
+      POSTGRES_USER: procure
+      POSTGRES_PASSWORD: procure
+      POSTGRES_DB: procure
+    ports:
+      - "5433:5432"
+    volumes:
+      - procure_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U procure"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  procure_pg:

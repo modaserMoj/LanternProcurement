@@ -1,0 +1,1 @@
+Anthony: Confirmed for Northstar: on termination, customer data is deleted from production and from all backups within 30 days. Backups older than 30 days are purged automatically. A sample certificate of deletion (DEMO template, attached) lists the workspace, data categories, deletion date and the engineer who verified it.

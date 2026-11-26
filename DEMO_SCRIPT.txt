@@ -1,0 +1,168 @@
+PROCUREMENT NAVIGATOR: DEMO SCRIPT
+==================================
+Order: Northstar (form + folder) -> Acme (form + folder) -> Northstar answers + promote company-wide facts (watch Acme change)
+       -> finish Northstar (approve, send, submit, Priya approves, close).
+"SAY:" lines are talking points. "CHECK:" lines are what should appear on screen.
+
+
+0. BEFORE THE DEMO (5 min, off-screen)
+--------------------------------------
+[ ] Docker Desktop running
+[ ] Terminal 1:  cd "C:\Users\modas\Desktop\GM final"; docker compose up -d
+[ ] Terminal 2 (clean start, no deals; company library seeded):
+      cd "C:\Users\modas\Desktop\GM final\backend"
+      .\.venv\Scripts\python.exe -m app.seed --reset
+      .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+[ ] Terminal 3:  cd "C:\Users\modas\Desktop\GM final\frontend"; npm run dev   -> open http://localhost:5173
+[ ] Header: "Viewing as" = Jai (admin). Badge says "AI on".
+[ ] Optional: set realistic future target dates (e.g. 2026-12-15) if you don't want "at risk" banners.
+    (With the real dates, both deals show "target date passed". That's a fine talking point too.)
+[ ] Have these folders ready in Explorer:
+      CASE_2_Northstar_Telecom\
+      CASE_1_Acme_Bank\
+      seed\northstar_answers\company_library\   (2 files: insurance renewal, pen-test retest)
+      seed\northstar_answers\deal_uploads\      (owner confirmations, Priya's reply, corrected questionnaire)
+      seed\demo_updates\                        (Priya messages to paste)
+
+SAY (opening, 1 min):
+  "Enterprise procurement stalls on one question: what's required, what do we know, what's unresolved, what's
+   blocking, what's next. This is a vendor-side system for Lantern AI that answers those five from messy,
+   changing sources, and never invents an answer. Jai told me security is the biggest time sink and
+   governance and security get the most pushback, so that's where I went deepest."
+
+
+1. NORTHSTAR: CREATE THE DEAL
+-----------------------------
+Deals -> "New deal" (admin only).
+
+THE FIVE REQUIRED BLANKS (*):
+  1. Customer name ........ Northstar Telecom
+  2. Industry ............. Telecommunications
+  3. Jurisdiction ......... Canada
+  4. Service & intended use  AI operations assistant for internal network-support teams
+  5. Lead ................. Jai
+
+Also fill (optional but useful):
+  Aliases ............ Northstar
+  Engagement ......... Pilot
+  Target date ........ 2026-11-16   (or a future date, see step 0)
+  Customer contact ... Priya · Strategic Sourcing
+  Deployment profile . leave everything as Unknown (the documents will suggest values)
+
+-> "Create deal"
+
+SAY: "The form anchors the analysis: who the customer is, so another customer's material is recognised, and what
+      we're selling them. These are the team's beliefs, not evidence."
+
+
+2. NORTHSTAR: UPLOAD THE FOLDER
+-------------------------------
+Sources -> "Choose folder" -> CASE_2_Northstar_Telecom -> confirm. Wait for "Analysing…" to finish (1–2 min).
+
+CHECK (Sources): 05_evidence files show "in library" (deduplicated against the company library).
+CHECK (Overview, the 5 panels):
+  - Blocking: subprocessors (Legal: old list not approved), pen test (no remediation evidence),
+    insurance (expired 2026-10-01)
+  - Critical path: inference location -> cross-border -> DPA
+  - Unresolved: 37 placeholder controls Q-024..Q-060 collapsed into ONE request to Priya
+  - Playbooks: soc2-assurance heads-up "prepare a bridge letter"; banking-canada NOT applied (telecom)
+
+SHOW THE TRAPS (Requirements tab, open each):
+  - Q-012 model providers -> "OpenAI only" (unverified). Rejected: generic doc ("platform capability, not this
+    customer's configuration") and the questionnaire's "OpenAI + Anthropic?" draft.
+  - Q-011 RTO/RPO -> Unknown. BluePeak's 24h figure rejected: "Other customer".
+  - Q-004 retention -> app logs 14 days (customer draft) beat generic/BluePeak 30 days.
+SHOW THE OUTBOX: one batched ask per person (Anthony, Parsa, Mina, Sam), acknowledgement + request to Priya.
+
+SAY: "The LLM extracts and drafts. The decisions (scope, authority, freshness, conflicts, expiry) are
+      deterministic rules you can see, per claim, with the rejection reason."
+
+
+3. ACME NATIONAL BANK: CREATE + UPLOAD
+--------------------------------------
+Deals -> "New deal":
+  1. Customer name ........ Acme National Bank
+  2. Industry ............. Banking
+  3. Jurisdiction ......... Canada
+  4. Service & intended use  AI operations assistant for customer-service workflows
+  5. Lead ................. Parsa
+  Aliases: Acme · Engagement: Pilot · Target: 2026-10-15 (or future) · Contact: Marcus · Procurement
+  Deployment profile -> Data in scope: "Synthetic-only vs real customer-support transcripts" + "Customer deciding"
+-> "Create deal" -> Sources -> "Choose folder" -> CASE_1_Acme_Bank
+
+CHECK:
+  - Q-002 + Nina's ask = "Waiting on customer" (synthetic vs real decision)
+  - Q-005/Q-006/Q-020 blocked: Legal says DPA blocked until subprocessors + cross-border confirmed
+  - Playbooks: banking-canada APPLIED (industry + jurisdiction) -> bank-specific anticipated asks
+  - Q-009 (encryption/IAM), Q-010, Q-017, Q-018, Q-019 = Unknown   <- remember these for step 4
+OPTIONAL: switch "Viewing as" -> Parsa: he sees only Acme. Switch back to Jai.
+
+SAY: "Same code, different customer. No case-specific logic: the industry playbook applies because the form
+      says Banking/Canada, not because I hard-coded Acme."
+
+
+4. NORTHSTAR ANSWERS + COMPANY-WIDE FACTS (watch Acme change)
+--------------------------------------------------------------
+4a. Company library -> Documents -> "Choose files" -> BOTH files in seed\northstar_answers\company_library\
+    (renewed insurance certificate, pen-test retest letter).
+    IMPORTANT: upload these to the COMPANY LIBRARY, not to the deal.
+    CHECK: insurance + pen-test blockers clear in BOTH deals (Activity shows "Company library updated").
+
+4b. Northstar -> Sources -> "Choose folder" -> seed\northstar_answers\deal_uploads\
+    CHECK (Activity diff): Q-024..Q-060 go from "Question missing" to analysed (corrected questionnaire = new
+    version, history kept); subprocessors, inference region, DPA chain resolve; blockers -> 0.
+
+4c. PROMOTE A COMPANY-WIDE FACT. Northstar -> Sources -> open "anthony_infrastructure_security_confirmations.txt"
+    -> panel "Company-wide facts" lists exactly what will be promoted (encryption, IAM, privileged access,
+    incident response, vulnerability mgmt, BCP/DR) -> "Promote to company library" -> confirm.
+    Do the same for "parsa_ai_confirmations.txt" (prompt injection, evaluation, limitations, citations, monitoring).
+    CHECK: open ACME -> Q-009, Q-010, Q-017, Q-018, Q-019 now Supported. Acme's own setup questions
+    (data scope, regions, retention, subprocessors, tools) stay open, correctly.
+
+SAY: "Only company-wide facts cross deals. Anything about Northstar's configuration, or anything naming
+      Northstar, stays on Northstar. That's the BluePeak trap, prevented by rule."
+
+
+5. FINISH NORTHSTAR
+-------------------
+5a. Requirements -> "Select all" -> tick the confirmation (3 system-computed answers) -> "Approve N selected".
+5b. Outbox -> one "Answer package" to Priya -> Approve -> Export (CSV in her format) -> "Mark as sent".
+    SAY: "Nothing is ever sent automatically. A human sends; the system tracks it."
+5c. Overview -> Review tracks -> set EVERY track to "Submitted".
+5d. Sources -> "Paste an update", From = Priya -> paste seed\demo_updates\priya_final_approval.txt
+    CHECK: all tracks -> Approved; Privacy -> "Approved with conditions"; the condition (send the 2026 SOC 2)
+    appears as a post-approval obligation; next action = "mark the deal Completed".
+    (Decisions only apply to tracks you submitted, after submission, with nothing open; otherwise "held" + reason.)
+5e. Profile & settings -> Lifecycle -> Completed -> (contracts signed) Final approved -> Deal status -> Won.
+
+OPTIONAL ROUND 2 (instead of 5d, to show iteration):
+  - Paste seed\demo_updates\priya_privacy_followup.txt (From = Priya) -> only Privacy reopens; ask goes to Anthony.
+  - Paste seed\demo_updates\anthony_privacy_deletion_fix.txt (From = Anthony) -> follow-up resolves.
+  - Approve the new answer -> send the 1-item package -> set Privacy Submitted -> then do 5d.
+
+
+6. UNDER THE HOOD (2–4 min)
+---------------------------
+Architecture: per-document pipeline (parse -> classify -> extract with verbatim-quote check) + per-deal pipeline
+  (tag -> deterministic resolver -> planner -> drafts with citation/number checks -> outbox -> diff).
+  7 narrow LLM steps + 1 read-only agent ("Ask the deal"). The LLM proposes, code decides and records.
+Retrieval: structured (topic join + applicability rules), not vector RAG. The most similar answer is often the trap.
+Eval: backend\eval\run_eval.py. Hand-labelled key, separate database:
+  45/46 (98%), 0 dangerous false-supported, trap values 6/6, playbook checks 9/9, both deals ≈ $0.26 cold, ≈ $0.003 cached.
+  The one miss (Northstar Q-001) is conservative: Unknown instead of answering.
+Ask the deal: e.g. "Why isn't Q-012 OpenAI + Anthropic?" or "What will Security ask next about our SOC 2?" (loads the playbook).
+
+Improvements to mention:
+  - Targeted re-analysis: company-wide changes currently re-analyse every deal (cheap; only changed answers are
+    redrafted). At scale, only deals asking about affected topics.
+  - Mark-as-sent could set covered tracks to Submitted automatically.
+  - Profile mismatch check: "team believes X, sources say Y".
+  - Real SSO instead of the "Viewing as" switcher (permissions are already enforced server-side).
+  - Connectors (email/Slack/portal) feeding the same pipeline; OCR; pgvector for very large documents.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+- A run seems stuck: Activity tab shows progress; "Re-analyse" re-runs (cached AI calls = fast and cheap).
+- A source misclassified: open it in Sources, fix the tags -> "Save & re-analyse" (human tags always win).
+- Need a clean slate: stop the backend, run  .\.venv\Scripts\python.exe -m app.seed --reset , start it again.

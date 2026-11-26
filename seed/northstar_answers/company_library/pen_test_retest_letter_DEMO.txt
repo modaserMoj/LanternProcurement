@@ -1,0 +1,3 @@
+DEMO — SYNTHETIC EVIDENCE FOR PROTOTYPE DEMONSTRATION ONLY.
+External penetration test — retest letter, 2026-11-18.
+The two Medium findings from the February 2026 test (M-01 internal service-token scope; M-02 rate-limit bypass under retry pattern) were retested and verified as remediated. No open findings remain.

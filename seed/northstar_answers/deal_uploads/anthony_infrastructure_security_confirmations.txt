@@ -1,0 +1,16 @@
+DEMO — SYNTHETIC. Internal Slack thread, 2026-11-26, #northstar-procurement
+Anthony: Confirmed against the Northstar production configuration today. Answers below are approved for the questionnaire.
+Anthony: Storage: all Northstar persistence, including backups, is in AWS ca-central-1 (Canada).
+Anthony: Inference: model inference for Northstar is served from a Canada-hosted endpoint. No processing outside Canada.
+Anthony: Retention: source files are deleted 90 days after the pilot ends (custom deletion is configured for the Northstar workspace).
+Anthony: Retention: prompts and model responses are retained for 30 days.
+Anthony: Retention: application logs are retained for 14 days. Confirmed in prod.
+Anthony: Observability traces: payloads are redacted in the Northstar deployment (verified today); traces are retained for 14 days.
+Anthony: Deletion: on termination, all customer data is deleted within 30 days and we issue a certificate of deletion.
+Anthony: Encryption: TLS 1.2+ in transit; AES-256 at rest; keys are managed in AWS KMS and rotated annually.
+Anthony: IAM: customer users sign in through SSO (SAML or OIDC) with MFA enforced; access is role-based.
+Anthony: Privileged access: supplier production access is just-in-time, approved by an engineering manager, fully logged, and reviewed monthly.
+Anthony: Incident response: 24/7 on-call; customers are notified within 48 hours of a confirmed incident affecting their data; availability incidents are posted to the status page.
+Anthony: Vulnerability management: weekly automated scanning; critical findings fixed within 7 days, high within 30 days.
+Anthony: Resilience: approved RTO for the Northstar pilot is 8 hours and RPO is 4 hours, validated in the September 2026 DR test.
+Anthony: BCP/DR: daily encrypted backups replicated across availability zones in ca-central-1; DR is tested annually.

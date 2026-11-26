@@ -1,0 +1,24 @@
+Must ask: these change what you build
+"Walk me through a recent deal. Where did the time actually go?" Is it finding answers, chasing people, waiting on the customer, or legal review? This tells you which part to automate first.
+security
+"When an answer isn't known yet, what do you send the customer?" Do you leave it blank, send a conditional answer ("disabled unless approved"), or say "pending, owner X, date Y"? Customers either accept conditional answers or they don't, and that decides how the system presents unresolved items.
+jai sends a confirmation if not a qi
+"Who has to approve an answer before it goes to the customer?" Is it all answers or only certain topics (legal, subprocessors, security claims)? This defines where the human approval gate sits.
+the lead aka jai 
+"What normally blocks approval: missing evidence, wrong answers, or slow reviewers?" For example, would expired insurance or unproven pen-test fixes stop a deal on their own?
+
+"How do you know what the customer requires when there's no checklist?" Do you infer it from the questionnaire, the emails, past experience with similar customers, or by asking? This decides whether "what is required" can be generated or has to be confirmed.
+Process details
+customer will supply what they need from us
+"How do questionnaires usually arrive: spreadsheet, portal, PDF?" And where would the real text for controls 24 to 60 come from? This decides what formats the system needs to ingest.
+assuem anything
+"How much do you reuse from past customers?" Is BluePeak/Meridian-style reuse normal, and how do you check it still applies? This shows how much risk the "prior answers" trap really carries.
+lots especially same industry customers
+"How do you reach the internal experts?" Slack, a meeting, or a doc? Do Anthony and Mina really prefer batched questions? This shapes the format of the next-action outputs.
+lets make it the leds job to find them somehow
+"What happens after you submit?" How many follow-up rounds are typical, and do reviewers ask new questions? This is the "new information changes the result" scenario.
+typically lots of iterations so im thinking we have a completed procurment that can revert back on upload of new requirements and a final fian approved stage tat cant be reversed
+"Do the review tracks have deadlines?" Like AI Governance on Wednesdays: does each track have its own meeting or SLA (a promised turnaround time)? This affects how the system prioritizes.
+check the folders there was some info in ownership
+"For an AI product, which questions get the most pushback?" Model providers, data retention, tool actions? This tells you where to spend your depth.
+Governance and security jai mentione the company has some cert sso... for ai Governance

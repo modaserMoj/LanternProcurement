@@ -1,0 +1,1 @@
+Anthony: Confirmed against the Northstar production config today: model inference for Northstar runs in Canada. The secondary model provider is disabled for Northstar.

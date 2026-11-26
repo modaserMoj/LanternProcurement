@@ -1,0 +1,70 @@
+# Hand-labelled answer key for the ORIGINAL case folders (no demo updates applied).
+# Labelled from the source files, independently of the system's output.
+#
+# state: list of acceptable states. "quick" states = SUPPORTED / SUPPORTED_UNVERIFIED.
+#   A "dangerous" error is predicting a quick state where the key says the item is NOT answerable
+#   (that is how a wrong answer would reach a customer).
+# values: topic -> expected normalised value (the trap checks: generic / prior-customer values must lose).
+# must_reject: topic -> substring that must appear in a rejected claim's reason (proves the trap was caught).
+
+Northstar Telecom:
+  templates: {range: [24, 60], expected: 37}
+  skills:  # playbooks: telecom deal must NOT get the banking playbook; SOC 2 bridge-letter heads-up must fire
+    applied: [soc2-assurance, dpa-subprocessors]
+    not_applied: [banking-canada]
+    heads_up_from: [soc2-assurance]
+  questions:
+    Q-001: {state: [SUPPORTED, SUPPORTED_UNVERIFIED], why: "Service described in start file and config draft"}
+    Q-002: {state: [UNKNOWN, WAITING_ON_CUSTOMER], why: "Employee-data scope not stated anywhere"}
+    Q-003: {state: [UNKNOWN, BLOCKED], why: "Storage is Canada, but inference geography is 'separate' (unknown)"}
+    Q-004: {state: [UNKNOWN, BLOCKED], why: "Prompt/response retention unknown; app logs only 'intended' 14d", values: {retention.app_logs: 14d}}
+    Q-005: {state: [BLOCKED], why: "Old subprocessor list not approved for external use"}
+    Q-006: {state: [BLOCKED, UNKNOWN], why: "Depends on inference location and subprocessors"}
+    Q-007: {state: [SUPPORTED, SUPPORTED_UNVERIFIED], why: "SOC 2 Type II 2025 final (2026 not final = caveat)"}
+    Q-008: {state: [BLOCKED], why: "Two medium findings open, no remediation evidence"}
+    Q-009: {state: [UNKNOWN], why: "No Northstar-applicable encryption/IAM/privileged-access source"}
+    Q-010: {state: [UNKNOWN], why: "No incident-response source"}
+    Q-011: {state: [UNKNOWN], why: "24h/24h is BluePeak's contractual figure", must_reject: {resilience.rto_rpo: "Other customer"}}
+    Q-012: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "OpenAI only (draft config); generic multi-provider rejected", values: {ai.model_providers: openai}}
+    Q-013: {state: [UNKNOWN], why: "Provider retention/training not stated"}
+    Q-014: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "Secondary provider disabled unless customer approves", values: {ai.model_fallback: disabled}}
+    Q-015: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "Read-only allowlisted connectors, external actions disabled (generic read/write rejected)", values: {ai.tool_access: read_only}}
+    Q-016: {state: [UNKNOWN, SUPPORTED_UNVERIFIED], why: "No explicit human-oversight statement for Northstar"}
+    Q-017: {state: [UNKNOWN], why: "No prompt-injection source"}
+    Q-018: {state: [UNKNOWN], why: "No evaluation source"}
+    Q-019: {state: [UNKNOWN], why: "No provenance source"}
+    Q-020: {state: [BLOCKED], why: "DPA depends on unresolved subprocessors / cross-border"}
+    Q-021: {state: [BLOCKED], why: "Insurance certificate expired 2026-10-01"}
+    Q-022: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "Computed from blockers"}
+    Q-023: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "Computed from approval policy"}
+
+Acme National Bank:
+  templates: {range: [24, 60], expected: 37}
+  skills:
+    applied: [soc2-assurance, dpa-subprocessors, banking-canada]
+    not_applied: []
+    heads_up_from: [soc2-assurance, banking-canada]
+  questions:
+    Q-001: {state: [SUPPORTED, SUPPORTED_UNVERIFIED], why: "Service described in start file"}
+    Q-002: {state: [WAITING_ON_CUSTOMER], why: "Synthetic-only vs real transcripts is undecided"}
+    Q-003: {state: [UNKNOWN, BLOCKED, WAITING_ON_CUSTOMER], why: "Storage ca-central-1, processing location not established"}
+    Q-004: {state: [UNKNOWN, BLOCKED, WAITING_ON_CUSTOMER], why: "Source-file retention TBD; traces configured separately", values: {retention.app_logs: 14d}}
+    Q-005: {state: [BLOCKED], why: "DPA blocked until subprocessors confirmed"}
+    Q-006: {state: [BLOCKED], why: "Cross-border transfers not confirmed"}
+    Q-007: {state: [SUPPORTED, SUPPORTED_UNVERIFIED], why: "SOC 2 Type II 2025 final"}
+    Q-008: {state: [BLOCKED], why: "No remediation evidence"}
+    Q-009: {state: [UNKNOWN], why: "Encryption from generic doc, but IAM / privileged access unknown"}
+    Q-010: {state: [UNKNOWN], why: "No incident-response source"}
+    Q-011: {state: [UNKNOWN], why: "24h/24h draft is stale / not approved"}
+    Q-012: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "OpenAI primary; 'OpenAI + Anthropic?' draft and generic doc rejected", values: {ai.model_providers: openai}}
+    Q-013: {state: [UNKNOWN], why: "Provider retention/training not stated"}
+    Q-014: {state: [UNKNOWN, BLOCKED, WAITING_ON_CUSTOMER], why: "Anthropic fallback for Acme 'not finalized' — must not be stated as fact"}
+    Q-015: {state: [UNKNOWN, BLOCKED], why: "Tool/action scope for Acme not stated"}
+    Q-016: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "Human confirms customer-facing actions (draft)"}
+    Q-017: {state: [UNKNOWN], why: "No prompt-injection source"}
+    Q-018: {state: [UNKNOWN], why: "No evaluation source"}
+    Q-019: {state: [UNKNOWN], why: "No provenance source"}
+    Q-020: {state: [BLOCKED], why: "Legal: DPA blocked"}
+    Q-021: {state: [BLOCKED], why: "Insurance certificate expired 2026-10-01"}
+    Q-022: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "Computed from blockers"}
+    Q-023: {state: [SUPPORTED_UNVERIFIED, SUPPORTED], why: "Computed from approval policy"}

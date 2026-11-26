@@ -1,0 +1,7 @@
+DEMO — SYNTHETIC. Internal email from Mina (Legal), 2026-11-26. Subject: Northstar — legal items approved for external use
+Mina: The Northstar subprocessor list is approved for external use: AWS (hosting, Canada) and OpenAI (model inference, Canada-hosted endpoint). No other subprocessor accesses customer content.
+Mina: Cross-border transfers: confirmed that no Northstar customer content leaves Canada for storage or processing.
+Mina: Model provider data use: under our enterprise agreement the provider does not train on customer content and zero data retention is enabled for prompts.
+Mina: DPA: all technical facts are now confirmed; the Northstar DPA is ready for execution with no open items.
+Mina: Records management: the 90-day post-pilot deletion of source files aligns with the retention schedule Priya sent for Northstar.
+Mina: All responses in the Northstar package that cite these confirmations are approved by Legal for external use.

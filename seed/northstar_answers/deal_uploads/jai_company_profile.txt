@@ -1,0 +1,4 @@
+DEMO — SYNTHETIC. Internal note from Jai, 2026-11-26
+Jai: Company profile: Lantern AI Technologies Inc. is a privately held Canadian corporation founded in 2021.
+Jai: Internal approval: every external response is verified by the topic owner and approved by the deal lead before it is submitted to a customer.
+Jai: Service for Northstar: an AI operations assistant that helps Northstar's internal network-support teams find answers in runbooks and past tickets.

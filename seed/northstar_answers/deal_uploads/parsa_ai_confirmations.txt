@@ -1,0 +1,13 @@
+DEMO — SYNTHETIC. Internal Slack thread, 2026-11-26, #northstar-procurement
+Parsa: Confirmed in the Northstar production config today, approved for the questionnaire:
+Parsa: Model providers: OpenAI only. The secondary model provider is disabled for Northstar.
+Parsa: If the model provider is unavailable the assistant shows an unavailable message; there is no fallback provider.
+Parsa: Tool access: connectors are allowlisted and read-only (internal knowledge base and ticket history). External actions are disabled.
+Parsa: Personal information: the indexed network-support documents contain employee names, work email addresses and on-call schedules. No customer personal information and no sensitive categories are processed.
+Parsa: Use case: internal network-support engineers ask questions over runbooks and past tickets. Risk classification: internal, low-to-medium.
+Parsa: Human oversight: the assistant only answers and suggests; engineers decide and act. Any future write action would require per-action human approval.
+Parsa: Prompt injection: retrieved documents are treated as untrusted data and delimited from instructions; tools are read-only and allowlisted; we run a red-team prompt-injection suite before each release.
+Parsa: Evaluation: a golden set of 300 runbook questions is scored for groundedness and citation accuracy every month.
+Parsa: Known limitations: it can miss documents that are not indexed, can repeat outdated runbook content, and does not see live network state.
+Parsa: Provenance: every answer cites its source documents with links, and the assistant abstains when retrieval confidence is low.
+Parsa: Monitoring: production feedback and sampled groundedness checks are reviewed weekly; AI incidents follow the standard incident process.

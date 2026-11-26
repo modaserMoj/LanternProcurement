@@ -1,0 +1,15 @@
+DEMO — SYNTHETIC. Email from Priya (Northstar Strategic Sourcing) to Jai, 2026-11-27
+Subject: RE: Northstar responses — round 2 follow-ups
+
+Hi Jai,
+
+Thanks for the package. Supplier, Privacy and Resilience are approved. Security and AI Governance came back with follow-ups before they can sign off:
+
+1. Security: your SOC 2 Type II report covers January to December 2025. Please provide a bridge letter covering January 2026 to today.
+2. AI Governance: please share the results of your most recent prompt-injection red-team test, including any findings and their remediation status.
+3. AI Governance: please confirm how many Northstar users will have access during the pilot and how access is removed when someone leaves the network-support team.
+
+AI Governance meets again on Wednesday, so anything you can send before then helps.
+
+Best,
+Priya

@@ -1,0 +1,8 @@
+DEMO — SYNTHETIC EVIDENCE FOR PROTOTYPE DEMONSTRATION ONLY. NOT A REAL CERTIFICATE.
+
+ISO/IEC 42001:2023 Artificial Intelligence Management System — Certificate of Registration
+Organization: Lantern AI Technologies Inc.
+Certificate number: DEMO-42001-0001
+Scope: Design, development and operation of the Lantern AI operations assistant platform, including document retrieval, model orchestration, connector framework and human-oversight controls.
+Initial certification: 2026-03-02
+Valid until: 2029-03-01 (subject to annual surveillance audits)

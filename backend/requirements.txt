@@ -1,0 +1,16 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+sqlalchemy==2.0.36
+psycopg[binary]==3.2.3
+pydantic==2.10.4
+python-dotenv==1.0.1
+python-multipart==0.0.20
+python-dateutil==2.9.0.post0
+openai==1.58.1
+pandas==2.2.3
+openpyxl==3.1.5
+pymupdf==1.25.1
+python-docx==1.1.2
+extract-msg==0.52.0
+pyyaml==6.0.2
+pytest==8.3.4

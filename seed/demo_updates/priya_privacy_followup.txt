@@ -1,0 +1,8 @@
+Hi Jai,
+
+Thanks for the responses. Security, AI Governance, Resilience, Legal and Supplier have no further questions.
+
+Privacy has one follow-up before sign-off: you said customer data is deleted within 30 days of termination with a certificate of deletion. Please provide a sample certificate of deletion and confirm whether backups are also purged within that 30-day window.
+
+Best,
+Priya
